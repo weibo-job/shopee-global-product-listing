@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">shopee-global-product-listing — turn an authorised product page into a verified English Shopee Global Product draft</title>
+  <desc id="heroDesc">Title block above a before-and-after comparison. A row of uneven, misaligned source blocks passes through a rule-check gate and comes out as evenly sized, aligned package blocks. Labels state the limits: at least 700 pixels wide, at most 12 images, price doubled.</desc>
+
+  <rect x="0.5" y="0.5" width="1199" height="419" rx="24" fill="#F7F5F2" stroke="#E3DDD3"/>
+
+  <g id="title-block">
+    <text x="64" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" letter-spacing="3.2" fill="#8A8378">CODEX SKILL / SHOPEE CROSS-BORDER</text>
+    <text x="64" y="138" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#1A1A18">shopee-global-product-listing</text>
+    <text x="64" y="188" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#4A4A44">Turn an authorised product page into an English asset package,</text>
+    <text x="64" y="220" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#4A4A44">then create a Global Product draft — and stop before any site publish.</text>
+    <text x="64" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8A8378">DRAFT ONLY / NO SITE PUBLISH / MIT</text>
+  </g>
+
+  <line x1="64" y1="280" x2="1136" y2="280" stroke="#E3DDD3"/>
+
+  <g id="before-source">
+    <text x="64" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8A8378">AUTHORISED SOURCE</text>
+    <g transform="rotate(-3 80 351)">
+      <rect x="64" y="340" width="32" height="22" rx="4" fill="#CEC7BA"/>
+    </g>
+    <g transform="rotate(2 124 369)">
+      <rect x="104" y="352" width="40" height="34" rx="4" fill="#DAD4C9"/>
+    </g>
+    <g transform="rotate(-5 165 339)">
+      <rect x="152" y="326" width="26" height="26" rx="4" fill="#BDB5A6"/>
+    </g>
+    <g transform="rotate(1.5 209 364)">
+      <rect x="186" y="342" width="46" height="44" rx="4" fill="#DAD4C9"/>
+    </g>
+    <g transform="rotate(-2 254 366)">
+      <rect x="240" y="356" width="28" height="20" rx="4" fill="#CEC7BA"/>
+    </g>
+    <g transform="rotate(4 293 350)">
+      <rect x="276" y="330" width="34" height="40" rx="4" fill="#BDB5A6"/>
+    </g>
+    <g transform="rotate(-1.5 333 362)">
+      <rect x="318" y="348" width="30" height="28" rx="4" fill="#DAD4C9"/>
+    </g>
+  </g>
+
+  <g id="rule-gate">
+    <line x1="560" y1="310" x2="560" y2="378" stroke="#E3DDD3" stroke-width="2" stroke-dasharray="5 6"/>
+    <circle cx="560" cy="346" r="18" fill="#F7F5F2" stroke="#EE4D2D" stroke-width="2.5"/>
+    <path d="M551 346 l6 7 l13 -14" fill="none" stroke="#EE4D2D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="560" y="310" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8A8378">RULE CHECK</text>
+  </g>
+
+  <g id="after-package">
+    <text x="750" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8A8378">ENGLISH PACKAGE</text>
+    <rect x="750" y="322" width="56" height="48" rx="6" fill="#FFFFFF" stroke="#E3DDD3"/>
+    <rect x="814" y="322" width="56" height="48" rx="6" fill="#FFFFFF" stroke="#E3DDD3"/>
+    <rect x="878" y="322" width="56" height="48" rx="6" fill="#FFFFFF" stroke="#E3DDD3"/>
+    <rect x="942" y="322" width="56" height="48" rx="6" fill="#FFFFFF" stroke="#E3DDD3"/>
+    <rect x="1006" y="322" width="56" height="48" rx="6" fill="#FFFFFF" stroke="#E3DDD3"/>
+    <rect x="1070" y="322" width="56" height="48" rx="6" fill="#FFF3EF" stroke="#EE4D2D"/>
+    <text x="750" y="398" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8A8378">≥700px / ≤12 IMAGES / PRICE x2</text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="pkgTitle pkgDesc">
+  <title id="pkgTitle">Shopee Global Product package shape and image rules</title>
+  <desc id="pkgDesc">Directory tree of a staged product package: an original folder holding main images, detail images and SKU images, plus a translated English sibling folder. Each image group carries its limit — at most 9 square main images above 700 pixels, at most 12 detail images at least 700 pixels wide and independently complete, exactly one SKU image per SKU, and the English package keeps the same dimensions. A footer lists what the skill never does.</desc>
+
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="24" fill="#F7F5F2" stroke="#E3DDD3"/>
+
+  <text x="64" y="58" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" letter-spacing="3.2" fill="#8A8378">PACKAGE SHAPE</text>
+
+  <g id="package-tree" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#1A1A18">
+    <text x="64" y="110">product-package/</text>
+    <text x="64" y="146">├── 原图/</text>
+    <text x="64" y="182">│   ├── 01_主图/</text>
+    <text x="64" y="218">│   ├── 02_详情图/</text>
+    <text x="64" y="254">│   └── 03_SKU图/</text>
+    <text x="64" y="290">└── _英文版/</text>
+  </g>
+
+  <g id="package-notes" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="19" fill="#8A8378">
+    <text x="700" y="146">preserved as-is</text>
+    <text x="700" y="182">≤9 square · &gt;700px</text>
+    <text x="700" y="218">≤12 · ≥700px · standalone</text>
+    <text x="700" y="254">1 image per SKU</text>
+    <text x="700" y="290">translated · same dimensions</text>
+  </g>
+
+  <line x1="64" y1="316" x2="1136" y2="316" stroke="#E3DDD3"/>
+
+  <text x="64" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#EE4D2D">never: publish to a site · invent attributes · cut the product body</text>
+</svg>

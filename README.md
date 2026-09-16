@@ -1,8 +1,18 @@
-# Shopee Global Product Listing Skill
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="shopee-global-product-listing —— 把授权商品页整理成经过校验的英文 Shopee Global Product 草稿">
+</p>
 
-一个用于 Codex 的 Shopee 跨境 Global Product 上架技能：从用户提供的拼多多授权商品页或商品素材出发，整理素材、生成英文商品资料、校验图片与 SKU，然后创建 Global Product 草稿并回读验证。
+**把授权的拼多多商品页，变成一份能直接上架的英文 Shopee 全球商品草稿。**
 
-This skill prepares and verifies Shopee Global Product drafts from an authorized Pinduoduo product page or supplied product assets. It does not publish products to individual Shopee site shops.
+它做三件事：归档并洗出合规的英文素材包、按规则生成英文商品资料、创建 Global Product 并**回读验证**。它**只创建草稿，绝不发布到任何站点**——上站点商品这一步永远留给你。
+
+## 素材包长什么样
+
+<p align="center">
+  <img src="./assets/readme/package-shape.svg" width="100%" alt="素材包结构：原图目录含主图、详情图、SKU 图，另有同级英文版目录；主图最多 9 张方形且宽于 700 像素，详情图最多 12 张、至少 700 像素宽且各自独立完整，SKU 图每个 SKU 恰好一张">
+</p>
+
+原图包原样保留，另建同级的 `_英文版` 包；英文包尺寸与结构对齐原图，只换语言，不加任何原图没有的卖点。
 
 ## 能做什么
 
@@ -11,6 +21,8 @@ This skill prepares and verifies Shopee Global Product drafts from an authorized
 - 保留源页可验证的标题、属性、价格、库存、兼容性和产品卖点
 - 创建 Shopee Global Product、初始化 SKU 变体并回读验证
 - 输出图片顺序、SKU 映射、库存、价格和无重复创建的验收证据
+
+**不做什么**：不发布到任何站点店铺；不编造源页没有的属性、参数或卖点；不切割产品主体或改变其比例。
 
 ## 关键规则
 
@@ -23,7 +35,7 @@ This skill prepares and verifies Shopee Global Product drafts from an authorized
 
 ## 安装
 
-将此目录复制到 Codex 技能目录。该仓库已经内置素材打包、审计、授权、本地直连和 VPS helper 脚本，不需要另外安装 `shopee-listing-packager`：
+将此目录复制到 Codex 技能目录。仓库已内置素材打包、审计、授权、本地直连和 VPS helper 脚本，**不需要**另外安装 `shopee-listing-packager`：
 
 ```bash
 cp -R shopee-global-product-listing "${CODEX_HOME:-$HOME/.codex}/skills/"
@@ -31,15 +43,21 @@ cp -R shopee-global-product-listing "${CODEX_HOME:-$HOME/.codex}/skills/"
 
 如果使用支持共享技能目录的其他 Codex 运行环境，也可以放到 `~/.agents/skills/`。
 
+安装后先跑体检：
+
+```bash
+python3 scripts/preflight.py
+```
+
 ## 使用
 
-直接提供一个拼多多授权商品链接，并说明要创建 Shopee Global Product。例如：
+直接提供一个拼多多授权商品链接，并说明要创建 Shopee Global Product：
 
 ```text
 使用 shopee-global-product-listing，把这个拼多多授权商品整理成英文 Shopee Global Product：<商品链接>
 ```
 
-也可以提供已经下载的商品素材目录。技能会先归档和检查素材，再在 `${SHOPEE_LISTING_OUTPUT_DIR:-<cwd>/shopee-listing}/<product-folder>` 下分开保存 `原图/` 与 `英文版/`。
+也可以提供已经下载好的商品素材目录。技能会先归档和检查素材，再在 `${SHOPEE_LISTING_OUTPUT_DIR:-<cwd>/shopee-listing}/<product-folder>` 下分开保存 `原图/` 与 `英文版/`。
 
 如果用户没有提供 SKU 库存，技能会使用 100 作为默认库存并在结果中标注；如果源页有库存，则不会用默认值覆盖源库存。
 
@@ -47,7 +65,7 @@ cp -R shopee-global-product-listing "${CODEX_HOME:-$HOME/.codex}/skills/"
 
 - Python 3
 - `agent-browser` 能力，用于授权商品页的完整渲染和懒加载扫描
-- Shopee API 凭证和店铺/商户 OAuth 授权
+- Shopee API 凭证和店铺 / 商户 OAuth 授权
 - 默认使用用户自己配置的 VPS helper；也可以配置本地 Shopee API 直连
 - 只有原图裁剪无法满足要求时，才需要带原图参考输入的 `imagegen` 能力
 
@@ -61,15 +79,9 @@ export SHOPEE_SHOP_ID="..."
 export SHOPEE_MERCHANT_ID="..."
 ```
 
-默认通道是用户配置的 VPS helper；未配置或 preflight 失败时必须停止报告，不得自动使用其他人的服务器。
+默认通道是你自己配置的 VPS helper；**未配置或 preflight 失败时必须停止报告，不得自动改用他人的服务器**。
 
-安装后先运行：
-
-```bash
-python3 scripts/preflight.py
-```
-
-`enqueue_shopee_job.py` 默认只接受配置允许的商品包根目录。若你的工作区不同，可设置：
+`enqueue_shopee_job.py` 默认只接受配置允许的商品包根目录。若工作区不同：
 
 ```bash
 export SHOPEE_ALLOWED_ROOT="/path/to/your/Codex"
@@ -86,7 +98,7 @@ python3 scripts/enqueue_shopee_job.py \
   --product-dir '/path/to/staged-product-package'
 ```
 
-创建完成的验收标准包括：Global Product ID 非空、模型数量正确、SKU/价格/库存映射正确、详情图回读顺序与上传顺序一致、Shopee 错误字段为空，并且 `site_publish_called=false`。
+创建完成的验收标准：Global Product ID 非空、模型数量正确、SKU / 价格 / 库存映射正确、详情图回读顺序与上传顺序一致、Shopee 错误字段为空，并且 `site_publish_called=false`。
 
 ## 目录说明
 
@@ -94,12 +106,12 @@ python3 scripts/enqueue_shopee_job.py \
 SKILL.md                         # Codex 技能入口
 agents/openai.yaml               # 技能在 Codex 中的显示信息
 references/listing-rules.md      # 商品与图片规则
-references/live-api-runbook.md  # helper/API 执行与故障处理
+references/live-api-runbook.md   # helper / API 执行与故障处理
 references/localization-audit-schema.md
 scripts/scan_images.py           # 尺寸、比例、MD5 和顺序清单
-scripts/make_package.py          # 原图/英文版目录初始化
-scripts/long_canvas.py           # 分析用 long canvas 构建/切分
-scripts/preflight.py             # 安装后环境/API 配置检查
+scripts/make_package.py          # 原图 / 英文版目录初始化
+scripts/long_canvas.py           # 分析用 long canvas 构建 / 切分
+scripts/preflight.py             # 安装后环境 / API 配置检查
 scripts/validate_listing_draft.py
 scripts/enqueue_shopee_job.py
 ```
@@ -110,4 +122,4 @@ scripts/enqueue_shopee_job.py
 
 ## License
 
-MIT License，见仓库根目录的 `LICENSE`。
+MIT License，见仓库根目录的 [`LICENSE`](LICENSE)。
